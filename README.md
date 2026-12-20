@@ -16,7 +16,7 @@
 
 ### [DevOps Bootcamp](https://github.com/fbarcelona/DevOps_Bootcamp) (In Progress)
 DevOps Bootcamp
-* **Technologies:** Terraform · DigitalOcean · Nexus · · ·
+* **Technologies:** Terraform · DigitalOcean · Nexus ·
 * [View Project →](https://github.com/fbarcelona/DevOps_Bootcamp)
 
 ### [Infrastructure Automation with Terraform](https://github.com/fbarcelona/advanced-terraform-3099246) (In Progress)
