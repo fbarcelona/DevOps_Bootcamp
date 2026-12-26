@@ -53,6 +53,44 @@ Before starting, make sure you have:
 
 ## Implementation Steps
 
+### Create DigitalOcean Ubuntu VM using doctl command line
+- will install Ubuntu VM
+- will update and upgrade
+- will install openjdk-21-jre-headless
+- will install net-tools
+- with --tag-names nexus (will set the firewall)
+- with --ssh-keys (auto-attach your ssh key)
+- with --user-data-file shell2.yaml ()
+
+```bash
+doctl compute droplet create ubuntu-nexus \
+  --size s-4vcpu-8gb \
+  --image ubuntu-24-04-x64 \
+  --region sfo2 \
+  --ssh-keys xxxxxxx \
+  --tag-names nexus \
+  --user-data-file shell2.yaml \
+  --wait \
+  --format ID,Name,PublicIPv4,Status \
+  --no-header
+```
+
+```bash
+#shell2.yaml
+#cloud-config
+# Upgrade the instance on first boot
+#
+# Default: false
+package_upgrade: true
+# apt:
+#   sources:
+#     universe:
+#       source: "deb http://ubuntu.com $RELEASE universe"
+packages:
+- openjdk-21-jre-headless
+- net-tools
+```
+
 ### 1. Create the DigitalOcean Droplet
 
 Create a Linux Droplet in the required region and add your SSH public key during creation.
